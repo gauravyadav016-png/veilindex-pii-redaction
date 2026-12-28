@@ -65,6 +65,8 @@ flowchart LR
   D --> E[Replace]
   E --> F[(Local search<br>in memory)]
   Q[Your question] --> G[Same detector] --> F
+  F ~~~ S[" "]:::hide
+  classDef hide fill:none,stroke:none
 ```
 
 - **Local.** OCR, detection, embeddings and search run on your computer. No paid API, no cloud.
