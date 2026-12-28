@@ -63,9 +63,9 @@ flowchart LR
   B --> C[Find<br>rules + DistilBERT]
   C --> D[You review]
   D --> E[Replace]
-  E --> F[(Local search<br>in memory)]
+  E --> F[(Search)]
   Q[Your question] --> G[Same detector] --> F
-  F ~~~ S["&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"]:::hide
+  F ~~~ S[" "]:::hide
   classDef hide fill:none,stroke:none
 ```
 
