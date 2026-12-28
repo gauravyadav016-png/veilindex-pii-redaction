@@ -9,6 +9,7 @@ A private document search tool that runs entirely on one laptop, and a benchmark
 [![Stars](https://img.shields.io/github/stars/gauravyadav016-png/veilindex-pii-redaction?color=2B3A8C)](https://github.com/gauravyadav016-png/veilindex-pii-redaction/stargazers)
 ![Runs locally](https://img.shields.io/badge/runs-100%25_locally-2B3A8C)
 ![Python 3.12](https://img.shields.io/badge/Python-3.12-555)
+[![MIT licence](https://img.shields.io/badge/licence-MIT-555)](LICENSE)
 ![Synthetic data only](https://img.shields.io/badge/tested_on-synthetic_data-555)
 
 <img src="images/before-after.png" width="860" alt="A scanned chat on the left with the name, phone, birth date and card number highlighted. On the right, the copy to be indexed has each one replaced by REDACTED, and a leftover order number is flagged in red.">
@@ -16,6 +17,34 @@ A private document search tool that runs entirely on one laptop, and a benchmark
 </div>
 
 RAG systems turn documents into embeddings, and [embeddings can be turned back into text](https://arxiv.org/abs/2310.06816). So VeilIndex removes names, phone numbers, Aadhaar, PAN, card numbers and more **before** anything is embedded, and a person checks the result first.
+
+## Try it
+
+You need Windows and [Python 3.12](https://www.python.org/downloads/).
+
+```powershell
+git clone https://github.com/gauravyadav016-png/veilindex-pii-redaction
+cd veilindex-pii-redaction
+.\run.bat
+```
+
+The first run downloads about 2 GB: Python packages, the search model and the trained detector. After that it works offline at `http://localhost:8501`. Choose **Open a sample scan** to see it work without a document of your own.
+
+To clean one file from the command line, without a review:
+
+```powershell
+.venv\Scripts\python.exe -m veilindex.cli sanitise letter.pdf
+```
+
+Or use the detector in your own Python code, from this folder:
+
+```python
+from veilindex.detect import default_detector
+
+text = "Hello, this is Omkar Hegde. Mail omkar@example.com."
+for s in default_detector()(text):
+    print(s.label, text[s.start:s.end])
+```
 
 ## Three things I learned building it
 
@@ -75,9 +104,9 @@ flowchart LR
 - **Checked by tests.** Unique fake values are planted in documents, and the tests confirm that they never reach the encoder, the index, the logs or the disk.
 - **Built for Indian documents as well:** Aadhaar, PAN, GSTIN, IFSC, UPI and Indian addresses.
 
-| Review | Search | Compare |
-|---|---|---|
-| ![Review page](images/review.png) | ![Search page](images/search.png) | ![Same question over six versions of the archive](images/compare.png) |
+| Review | Search |
+|---|---|
+| ![Review page](images/review.png) | ![Search page](images/search.png) |
 
 ## Limits
 
@@ -86,13 +115,17 @@ flowchart LR
 - On poor photocopies, 28% of values were misread by OCR while its confidence stayed high.
 - The default settings were chosen on the same benchmark reported here.
 
-## Code
+## What is in this repository
 
-This page shares the design and the results. The source code is not public. Questions, corrections and similar findings are welcome in [Issues](https://github.com/gauravyadav016-png/veilindex-pii-redaction/issues).
+The app, its tests (`test.bat`) and the trained detector, which is on the [Releases](https://github.com/gauravyadav016-png/veilindex-pii-redaction/releases) page. The experiment and training scripts are not included, so the tables above cannot be reproduced from here.
+
+Questions, corrections and similar findings are welcome in [Issues](https://github.com/gauravyadav016-png/veilindex-pii-redaction/issues).
 
 If the repeated-names result saves you from shipping a leaky detector, a star helps others find it.
 
-## Credits
+## Licence and credits
+
+The code and trained detector are under the [MIT licence](LICENSE). The detector is a fine-tuned DistilBERT, so the Apache 2.0 licence of its base model and training data also applies to it. The fonts in `static/` use the Open Font License.
 
 [Gretel PII Masking EN v1](https://huggingface.co/datasets/gretelai/gretel-pii-masking-en-v1), [Microsoft Presidio](https://github.com/microsoft/presidio), DistilBERT, all-MiniLM-L6-v2, BGE small, RapidOCR, FAISS, spaCy, Streamlit and the Atkinson Hyperlegible typefaces.
 

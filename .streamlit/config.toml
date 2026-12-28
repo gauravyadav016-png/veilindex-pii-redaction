@@ -1,0 +1,36 @@
+[server]
+address = "localhost"
+headless = true
+maxUploadSize = 15
+fileWatcherType = "none"
+enableStaticServing = true
+
+[browser]
+gatherUsageStats = false
+
+[client]
+showErrorDetails = "none"
+toolbarMode = "minimal"
+
+[theme]
+base = "light"
+primaryColor = "#2B3A8C"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#EDF0FA"
+textColor = "#171A2B"
+borderColor = "#C9CFE4"
+linkColor = "#2B3A8C"
+baseRadius = "4px"
+font = "'Atkinson Next', sans-serif"
+headingFont = "'Atkinson Next', sans-serif"
+codeFont = "'Atkinson Mono', monospace"
+
+[[theme.fontFaces]]
+family = "Atkinson Next"
+url = "app/static/AtkinsonHyperlegibleNext.ttf"
+weight = "200 800"
+
+[[theme.fontFaces]]
+family = "Atkinson Mono"
+url = "app/static/AtkinsonHyperlegibleMono.ttf"
+weight = "200 800"
