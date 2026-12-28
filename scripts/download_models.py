@@ -24,7 +24,14 @@ if not (MODELS / "bge-small-en-v1.5" / "model.safetensors").exists():
 if not (MODELS / "ner_transformer" / "config.json").exists():
     print("downloading the detector (240 MB)", flush=True)
     z = MODELS / "ner_transformer.zip"
-    urllib.request.urlretrieve(DETECTOR, z)
+    for attempt in range(1, 5):  # large downloads are sometimes cut off
+        try:
+            urllib.request.urlretrieve(DETECTOR, z)
+            break
+        except OSError as e:
+            print(f"attempt {attempt} of 4 stopped: {e}", flush=True)
+    else:
+        sys.exit("The detector could not be downloaded. Check the connection and run this again.")
     with z.open("rb") as f:
         if hashlib.file_digest(f, "sha256").hexdigest() != SHA256:
             sys.exit(f"The downloaded detector is damaged. Delete {z} and try again.")
