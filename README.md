@@ -65,7 +65,7 @@ flowchart LR
   D --> E[Replace]
   E --> F[(Local search<br>in memory)]
   Q[Your question] --> G[Same detector] --> F
-  F ~~~ S[" "]:::hide
+  F ~~~ S["&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"]:::hide
   classDef hide fill:none,stroke:none
 ```
 
